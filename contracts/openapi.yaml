@@ -1,0 +1,47 @@
+openapi: 3.0.3
+info:
+  title: Bondly API
+  version: 0.1.0
+  description: MVP 合约。登录、媒体签名上传与 AI 草稿将在后续按此文件扩展。
+servers:
+  - url: http://localhost:8080
+paths:
+  /healthz:
+    get:
+      summary: 服务健康检查
+      responses:
+        '200':
+          description: 服务可用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /v1/app/bootstrap:
+    get:
+      summary: 返回客户端启动所需的最小配置
+      responses:
+        '200':
+          description: MVP 启动配置
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BootstrapResponse'
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          example: ok
+    BootstrapResponse:
+      type: object
+      required: [appName, aiEnabled]
+      properties:
+        appName:
+          type: string
+          example: Bondly
+        aiEnabled:
+          type: boolean
+          example: false

@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+*.iml
+local.properties
+.gradle/
+android/.gradle/
+android/build/
+android/app/build/
+server/.env
+server/bin/
+coverage/
